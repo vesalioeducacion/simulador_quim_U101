@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUÍMICA - PreMédico (Materia y Estructura Atómica - UCCuyo)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f7f9f6;
+        }
+        .math-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Paleta Verde Oliva UCCuyo */
+        .text-accent { color: #436600; }
+        .bg-accent { background-color: #436600; }
+        .bg-accent-hover:hover { background-color: #324d00; }
+        .bg-accent-light { background-color: #f1f6eb; }
+        .border-accent { border-color: #436600; }
+
+        .text-primary { color: #436600; }
+        .bg-primary { background-color: #436600; }
+        .bg-primary-dark { background-color: #324d00; }
+        .border-primary { border-color: #436600; }
+        
+        .focus-accent:focus {
+            border-color: #436600;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 102, 0, 0.2);
+        }
+        
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Nodo jerárquico interactivo */
+        .node-active {
+            border-color: #436600;
+            background-color: #f1f6eb;
+            color: #436600;
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(67, 102, 0, 0.15);
+        }
+    </style>
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Cabecera Institucional UCCuyo -->
+    <header class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-accent flex items-center justify-center text-white font-bold text-xl shadow-md">
+                    Q
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-gray-800 tracking-wide uppercase font-sans">QUÍMICA</h1>
+                    <p class="text-xs text-gray-500 font-semibold">PreMédico (Facultad de Cs. Médicas - UCCuyo)</p>
+                </div>
+            </div>
+            <!-- Botón Tutorial -->
+            <button onclick="openTutorial()" class="flex items-center gap-1.5 px-3 py-1.5 bg-accent text-white text-xs font-semibold rounded-lg shadow-sm hover:opacity-90 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Guía de Uso
+            </button>
+        </div>
+    </header>
+
+    <!-- Modal de Tutorial -->
+    <div id="tutorial-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-gray-100 flex flex-col gap-4 relative animate-in fade-in zoom-in-95 duration-200">
+            <button onclick="closeTutorial()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                <span class="text-accent text-lg">💡</span> Guía del Recurso Didáctico de Química
+            </h3>
+            <div class="space-y-3.5 text-xs text-slate-600 leading-relaxed overflow-y-auto max-h-[380px] pr-2 custom-scroll">
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-primary text-xs block mb-1">🌡️ Propiedades de la Materia</strong>
+                    Explora las definiciones de propiedades y cambios físicos y químicos mediante tarjetas interactivas. Cuenta con una tabla de 12 ejemplos prácticos enfocados en la práctica médica (como la evaporación del alcohol antiséptico, la digestión estomacal o el efecto amortiguador del bicarbonato).
+                </div>
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-primary text-xs block mb-1">🌿 Clasificación y Visor Microscópico</strong>
+                    Haz clic en los nodos del diagrama de flujo para ver definiciones y ejemplos de relevancia biomédica. Además, utiliza el **Visor Microscópico Molecular** con su selector de muestras para observar cómo interactúan a nivel atómico los elementos, compuestos (moléculas de $H_2O$), mezclas homogéneas (iones $Na^+$ y $Cl^-$ disueltos) y heterogéneas (eritrocitos en suspensión).
+                </div>
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-primary text-xs block mb-1">⚡ Calculadora de Energía Clínica</strong>
+                    Calcula de manera interactiva la energía cinética ($E_c$) y potencial ($E_p$) asociada a sistemas de interés médico, como la velocidad de bombeo de la sangre por el corazón o la presión hidrostática de una bolsa de solución fisiológica elevada.
+                </div>
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+                    <strong class="text-primary text-xs block mb-1">⚛️ Modelo Atómico y Radioisótopos</strong>
+                    Configura los niveles subatómicos hasta Z = 30 mediante deslizadores de precisión en tiempo real. Utiliza el **Panel de Radioisótopos Médicos** para cargar al instante configuraciones de 10 isótopos empleados en medicina nuclear (como el $F-18$, $C-14$ o $Fe-59$) y comprender su utilidad diagnóstica.
+                </div>
+            </div>
+            <div class="mt-2">
+                <button onclick="closeTutorial()" class="w-full bg-primary text-white font-semibold py-2.5 rounded-lg text-xs hover:opacity-90 transition">¡Comenzar Actividad!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6 flex flex-col lg:flex-row gap-6">
+        
+        <!-- Menú de Navegación Lateral -->
+        <nav id="sidebar-nav" class="w-full lg:w-64 flex flex-row lg:flex-col gap-2 bg-white p-3 rounded-2xl shadow-sm border border-gray-100 overflow-x-auto lg:overflow-x-visible whitespace-nowrap lg:whitespace-normal sticky top-20 h-fit">
+            <button onclick="switchModule('propiedades')" id="btn-propiedades" class="bg-primary text-white flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-semibold transition shadow-sm">
+                Propiedades de la materia
+            </button>
+            <button onclick="switchModule('clasificacion')" id="btn-clasificacion" class="text-gray-700 hover:bg-gray-105 flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-medium transition">
+                Clasificación de Materia
+            </button>
+            <button onclick="switchModule('leyes')" id="btn-leyes" class="text-gray-700 hover:bg-gray-105 flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-medium transition">
+                Leyes y Energía
+            </button>
+            <button onclick="switchModule('estructura')" id="btn-estructura" class="text-gray-700 hover:bg-gray-105 flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-medium transition">
+                Estructura Atómica (Bohr)
+            </button>
+        </nav>
+
+        <!-- Contenedor de Módulo Activo -->
+        <div class="flex-1 min-h-[500px]">
+            
+            <!-- MÓDULO 1: PROPIEDADES DE LA MATERIA -->
+            <section id="module-propiedades" class="space-y-4">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-4">
+                    <h3 class="text-base font-bold text-slate-800 border-b border-slate-100 pb-2">Propiedades de la Materia</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        La materia presenta características que la definen y permiten identificarla. Es fundamental distinguir entre propiedades y cambios, tanto físicos como químicos, para comprender el comportamiento de los fármacos y la bioquímica corporal.
+                    </p>
+
+                    <!-- Tarjetas de Conceptos Clave -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex flex-col gap-1.5">
+                            <span class="text-primary font-bold block text-[11px] border-b border-slate-150 pb-0.5">🔬 Ámbito Físico</span>
+                            <p><strong>Propiedad Física:</strong> Características observables o medibles sin cambiar la identidad o composición química de la sustancia (ej. color, densidad).</p>
+                            <p><strong>Cambio Físico:</strong> Transformación que altera el aspecto o estado de la materia sin crear nuevas sustancias (ej. disolución de medicamentos en agua o evaporación del sudor).</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex flex-col gap-1.5">
+                            <span class="text-accent font-bold block text-[11px] border-b border-slate-150 pb-0.5">🧪 Ámbito Químico</span>
+                            <p><strong>Propiedad Química:</strong> Describe la habilidad o limitación de una sustancia para experimentar reacciones y transformarse en sustancias nuevas (ej. reactividad, acidez).</p>
+                            <p><strong>Cambio Químico (Reacción):</strong> Proceso en el cual las sustancias originales sufren reordenamientos atómicos convirtiéndose en productos con distintas propiedades (ej. digestión o respiración celular).</p>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de Propiedades Médicas Ampliada (6 Físicas + 6 Químicas) -->
+                    <div class="overflow-x-auto mt-2">
+                        <table class="w-full text-xs text-slate-650 text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                    <th class="p-3 font-bold w-20">Tipo</th>
+                                    <th class="p-3 font-bold w-32">Propiedad / Concepto</th>
+                                    <th class="p-3 font-bold">Ejemplo Clínico e Importancia Médica</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <!-- Físicas -->
+                                <tr>
+                                    <td class="p-3 font-bold text-primary">Física</td>
+                                    <td class="p-3 font-semibold">Densidad</td>
+                                    <td class="p-3">La densidad de la sangre humana sana ronda los $1.06\text{ g/ml}$. Variaciones en esta propiedad del plasma delatan deshidratación o anemia en el hematocrito.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-primary">Física</td>
+                                    <td class="p-3 font-semibold">Punto de Fusión</td>
+                                    <td class="p-3">Utilizado en farmacología para evaluar la pureza de excipientes y principios activos sólidos de anestésicos o analgésicos antes de ser dosificados.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-primary">Física</td>
+                                    <td class="p-3 font-semibold">Punto de Ebullición</td>
+                                    <td class="p-3">El agua destilada ($100^\circ\text{C}$) se calienta hasta su ebullición en autoclaves hospitalarios para producir vapor presurizado y esterilizar el instrumental quirúrgico.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-primary">Física</td>
+                                    <td class="p-3 font-semibold">Solubilidad</td>
+                                    <td class="p-3">La capacidad de la glucosa de disolverse en el plasma sanguíneo facilita el transporte del combustible celular a todos los tejidos.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-primary">Física</td>
+                                    <td class="p-3 font-semibold">Viscosidad</td>
+                                    <td class="p-3">Determina la resistencia vascular periférica. Una alta viscosidad de la sangre aumenta el trabajo del miocardio y la presión arterial.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-primary">Física</td>
+                                    <td class="p-3 font-semibold">Presión de Vapor</td>
+                                    <td class="p-3">Regula la volatilidad de los anestésicos inhalatorios líquidos (ej. sevoflurano) dentro de los vaporizadores para ser dosificados en cirugías.</td>
+                                </tr>
+                                <!-- Químicas -->
+                                <tr>
+                                    <td class="p-3 font-bold text-accent">Química</td>
+                                    <td class="p-3 font-semibold">Oxidación celular</td>
+                                    <td class="p-3">La oxidación del hierro ($Fe^{2+}$ a $Fe^{3+}$) en la hemoglobina inutiliza el transporte de oxígeno, patología conocida como metahemoglobinemia.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-accent">Química</td>
+                                    <td class="p-3 font-semibold">Combustión Metabólica</td>
+                                    <td class="p-3">La glucosa ($C_6H_{12}O_6$) sufre combustión en presencia de oxígeno celular para generar $CO_2$, agua y energía útil (ATP).</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-accent">Química</td>
+                                    <td class="p-3 font-semibold">Acidez / pH</td>
+                                    <td class="p-3">El ácido clorhídrico ($HCl$) del estómago tiene un pH sumamente bajo que desnaturaliza proteínas y destruye bacterias patógenas ingeridas.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-accent">Química</td>
+                                    <td class="p-3 font-semibold">Inflamabilidad</td>
+                                    <td class="p-3">El alcohol etílico al 70%, aunque es un antiséptico común, es altamente inflamable en salas quirúrgicas que utilizan bisturíes eléctricos.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-accent">Química</td>
+                                    <td class="p-3 font-semibold">Toxicidad química</td>
+                                    <td class="p-3">El monóxido de carbono ($CO$) reacciona con alta afinidad con la hemoglobina formando carboxihemoglobina estable, impidiendo el transporte vital de oxígeno.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-accent">Química</td>
+                                    <td class="p-3 font-semibold">Hidrólisis enzimática</td>
+                                    <td class="p-3">La degradación de nutrientes por enzimas digestivas en el intestino, convirtiendo macromoléculas en monómeros absorbibles por la pared intestinal.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MÓDULO 2: CLASIFICACIÓN DE LA MATERIA -->
+            <section id="module-clasificacion" class="space-y-4 hidden">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-4">
+                    <h3 class="text-base font-bold text-slate-800 border-b border-slate-100 pb-2">Jerarquía de Clasificación de la Materia</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Explora la división fundamental de la materia. Haz clic en las tarjetas interactivas del diagrama para ver su definición y ejemplos de relevancia médica.
+                    </p>
+
+                    <!-- Diagrama Jerárquico Interactivo -->
+                    <div class="flex flex-col gap-4 items-center py-4 bg-slate-50/50 rounded-2xl border border-slate-150 p-4">
+                        <button onclick="selectHierarchyNode('materia')" id="node-materia" class="px-5 py-2.5 bg-white border border-slate-200 text-xs font-bold rounded-xl shadow-sm transition node-active">Materia (Todo lo que nos rodea)</button>
+                        
+                        <div class="w-0.5 h-6 bg-slate-300"></div>
+                        
+                        <div class="grid grid-cols-2 gap-4 w-full max-w-lg">
+                            <div class="flex flex-col items-center">
+                                <button onclick="selectHierarchyNode('sustancias')" id="node-sustancias" class="w-full px-3 py-2 bg-white border border-slate-200 text-[11px] font-bold rounded-xl text-center shadow-sm transition">Sustancias Puras</button>
+                                <div class="w-0.5 h-6 bg-slate-300"></div>
+                                <div class="grid grid-cols-2 gap-2 w-full">
+                                    <button onclick="selectHierarchyNode('elementos')" id="node-elementos" class="px-2 py-1.5 bg-white border border-slate-200 text-[10px] font-semibold rounded-lg text-center shadow-sm transition">Elementos</button>
+                                    <button onclick="selectHierarchyNode('compuestos')" id="node-compuestos" class="px-2 py-1.5 bg-white border border-slate-200 text-[10px] font-semibold rounded-lg text-center shadow-sm transition">Compuestos</button>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <button onclick="selectHierarchyNode('mezclas')" id="node-mezclas" class="w-full px-3 py-2 bg-white border border-slate-200 text-[11px] font-bold rounded-xl text-center shadow-sm transition">Mezclas</button>
+                                <div class="w-0.5 h-6 bg-slate-300"></div>
+                                <div class="grid grid-cols-2 gap-2 w-full">
+                                    <button onclick="selectHierarchyNode('homogeneas')" id="node-homogeneas" class="px-2 py-1.5 bg-white border border-slate-200 text-[10px] font-semibold rounded-lg text-center shadow-sm transition">Homogéneas</button>
+                                    <button onclick="selectHierarchyNode('heterogeneas')" id="node-heterogeneas" class="px-2 py-1.5 bg-white border border-slate-200 text-[10px] font-semibold rounded-lg text-center shadow-sm transition">Heterogéneas</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visor Microscópico Molecular -->
+                    <div class="mt-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col md:flex-row gap-4 items-center">
+                        <div class="w-full md:w-1/2 flex flex-col gap-2">
+                            <span class="text-[10px] font-bold text-accent uppercase tracking-wide">🔬 Visor Microscópico Molecular</span>
+                            
+                            <!-- Selector dedicado -->
+                            <div class="flex flex-col gap-1 mt-1">
+                                <label class="text-[9px] font-bold text-slate-500 uppercase tracking-wide">Muestra bajo observación:</label>
+                                <select id="microscope-select" onchange="selectHierarchyNode(this.value, false)" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs text-slate-700 font-semibold focus-accent outline-none">
+                                    <option value="materia">Materia (Vista General)</option>
+                                    <option value="sustancias">Sustancias Puras</option>
+                                    <option value="elementos">Elementos Químicos</option>
+                                    <option value="compuestos">Compuestos Químicos</option>
+                                    <option value="mezclas">Mezclas (Vista Física)</option>
+                                    <option value="homogeneas">Mezclas Homogéneas (Disolución)</option>
+                                    <option value="heterogeneas">Mezclas Heterogéneas (Suspensión)</option>
+                                </select>
+                            </div>
+
+                            <h4 id="micro-substance-name" class="text-xs font-bold text-primary mt-1">Materia (Vista General)</h4>
+                            <p id="micro-substance-desc" class="text-[11px] text-slate-600 leading-relaxed">Selecciona una muestra para visualizar su estructura atómica o molecular bajo el microscopio virtual.</p>
+                        </div>
+                        <div class="relative w-full md:w-1/2 aspect-square max-w-[200px] bg-slate-900 border border-slate-200 rounded-2xl overflow-hidden shadow-inner flex items-center justify-center">
+                            <canvas id="microCanvas" class="w-full h-full"></canvas>
+                            <div class="absolute top-1 left-2 text-[9px] font-bold text-slate-400 font-mono">Zoom: 10,000,000x</div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- MÓDULO 3: LEYES Y ENERGÍA -->
+            <section id="module-leyes" class="space-y-4 hidden">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-4">
+                    <h3 class="text-base font-bold text-slate-800 border-b border-slate-100 pb-2">Leyes Físicas y Energía en el Cuerpo Humano</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        La ley de conservación establece que la energía total se mantiene constante. En medicina y biofísica, la energía cinética ($E_c$) y la energía potencial ($E_p$) determinan presiones de infusión sanguínea e hidráulica.
+                    </p>
+
+                    <!-- Fórmulas LaTeX -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
+                            <span class="text-[9px] font-bold text-slate-400 block uppercase mb-1">Energía Cinética</span>
+                            <div class="text-base font-semibold text-primary">$$E_c = \frac{1}{2}mv^2$$</div>
+                        </div>
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-center">
+                            <span class="text-[9px] font-bold text-slate-400 block uppercase mb-1">Energía Potencial</span>
+                            <div class="text-base font-semibold text-primary">$$E_p = mgh$$</div>
+                        </div>
+                    </div>
+
+                    <!-- Calculadora de Energía Cinética y Potencial -->
+                    <div class="p-4 bg-slate-50/50 border border-slate-150 rounded-2xl flex flex-col gap-3">
+                        <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wide">Calculadora de Energía Clínica</h4>
+                        
+                        <div class="grid grid-cols-3 gap-2 text-xs">
+                            <div class="flex flex-col gap-1">
+                                <label class="text-[10px] font-bold text-slate-500">Masa (m en kg)</label>
+                                <input type="number" id="calc-m" value="0.5" step="any" oninput="runEnergyCalculator()" class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 font-semibold focus-accent">
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="text-[10px] font-bold text-slate-500">Velocidad (v en m/s)</label>
+                                <input type="number" id="calc-v" value="1.5" step="any" oninput="runEnergyCalculator()" class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 font-semibold focus-accent">
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="text-[10px] font-bold text-slate-500">Altura (h en metros)</label>
+                                <input type="number" id="calc-h" value="1.2" step="any" oninput="runEnergyCalculator()" class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 font-semibold focus-accent">
+                            </div>
+                        </div>
+
+                        <!-- Resultados -->
+                        <div class="grid grid-cols-2 gap-4 mt-2">
+                            <div class="p-3 bg-accent-light border border-accent/20 rounded-xl text-slate-800 text-xs">
+                                <strong>Energía Cinética:</strong> <span id="calc-ec-res" class="font-bold text-accent">0.56 J</span>
+                                <p class="text-[10px] text-slate-500 mt-1">Equivale a la energía generada por el flujo de sangre arterial en movimiento continuo.</p>
+                            </div>
+                            <div class="p-3 bg-accent-light border border-accent/20 rounded-xl text-slate-800 text-xs">
+                                <strong>Energía Potencial:</strong> <span id="calc-ep-res" class="font-bold text-accent">5.88 J</span>
+                                <p class="text-[10px] text-slate-500 mt-1">Energía potencial disponible en una bolsa de infusión (suero) para vencer la presión de la vena.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MÓDULO 4: SIMULADOR ATÓMICO DE BOHR -->
+            <section id="module-estructura" class="space-y-4 hidden">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-4">
+                    <h3 class="text-base font-bold text-slate-800 border-b border-slate-100 pb-2">Modelo Atómico de Niels Bohr</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                        
+                        <!-- Panel de Controles y Sliders (Izquierda) -->
+                        <div class="md:col-span-5 flex flex-col gap-4">
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-150 flex flex-col gap-3 text-xs">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Configurar Partículas</span>
+                                
+                                <div class="flex flex-col gap-1">
+                                    <div class="flex justify-between font-semibold">
+                                        <span class="text-red-655 text-red-600">Protones (+)</span>
+                                        <span id="atomic-val-p" class="font-mono">1</span>
+                                    </div>
+                                    <input type="range" id="atomic-input-p" min="1" max="30" value="1" oninput="onAtomicSliderInput()" class="w-full accent-red-600 cursor-ew-resize">
+                                </div>
+
+                                <div class="flex flex-col gap-1">
+                                    <div class="flex justify-between font-semibold">
+                                        <span class="text-slate-500">Neutrones (0)</span>
+                                        <span id="atomic-val-n" class="font-mono">0</span>
+                                    </div>
+                                    <input type="range" id="atomic-input-n" min="0" max="40" value="0" oninput="onAtomicSliderInput()" class="w-full accent-slate-500 cursor-ew-resize">
+                                </div>
+
+                                <div class="flex flex-col gap-1">
+                                    <div class="flex justify-between font-semibold">
+                                        <span class="text-blue-500">Electrones (-)</span>
+                                        <span id="atomic-val-e" class="font-mono">1</span>
+                                    </div>
+                                    <input type="range" id="atomic-input-e" min="1" max="30" value="1" oninput="onAtomicSliderInput()" class="w-full accent-blue-550 cursor-ew-resize">
+                                </div>
+                            </div>
+                            <div class="bg-accent-light p-4 rounded-2xl border border-accent/20 flex flex-col gap-2 text-xs">
+                                <span class="text-[10px] font-bold text-accent uppercase tracking-wide block border-b border-accent/20 pb-1">Identidad Química</span>
+                                <div class="flex items-center justify-between text-slate-700">
+                                    <span>Elemento:</span>
+                                    <strong id="atomic-element-name" class="text-sm text-primary font-bold">Hidrógeno (H)</strong>
+                                </div>
+                                <div class="flex items-center justify-between text-slate-700">
+                                    <span>Carga Neta:</span>
+                                    <span id="atomic-charge-status" class="bg-primary text-white font-mono px-2 py-0.5 rounded text-[10px] font-bold">Neutro</span>
+                                </div>
+                                <div class="flex items-center justify-between text-slate-700">
+                                    <span>Estabilidad:</span>
+                                    <span id="atomic-stability-status" class="bg-accent text-white px-2 py-0.5 rounded text-[10px] font-bold">Estable</span>
+                                </div>
+                            </div>
+
+                            <!-- Panel de Radioisótopos Clínicos -->
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-150 flex flex-col gap-2.5 text-xs">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide block border-b border-slate-200 pb-1">💉 Radioisótopos Médicos</span>
+                                <div class="grid grid-cols-2 gap-1.5 max-h-[140px] overflow-y-auto pr-1 custom-scroll">
+                                    <button onclick="loadRadioisotope(11, 6, 6, 'Carbono-11 (PET cerebral)')" class="bg-white border border-slate-200 rounded-lg py-1 px-2 text-[10px] font-semibold text-slate-700 hover:bg-accent-light hover:text-accent transition shadow-sm">Carbono-11</button>
+                                    <button onclick="loadRadioisotope(14, 6, 6, 'Carbono-14 (Test del Aliento)')" class="bg-white border border-slate-200 rounded-lg py-1 px-2 text-[10px] font-semibold text-slate-700 hover:bg-accent-light hover:text-accent transition shadow-sm">Carbono-14</button>
+                                    <button onclick="loadRadioisotope(13, 7, 7, 'Nitrógeno-13 (Perfusión Miocárdica)')" class="bg-white border border-slate-200 rounded-lg py-1 px-2 text-[10px] font-semibold text-slate-700 hover:bg-accent-light hover:text-accent transition shadow-sm">Nitrógeno-13</button>
+                                    <button onclick="loadRadioisotope(15, 8, 8, 'Oxígeno-15 (Flujo Sanguíneo)')" class="bg-white border border-slate-200 rounded-lg py-1 px-2 text-[10px] font-semibold text-slate-700 hover:bg-accent-light hover:text-accent transition shadow-sm">Oxígeno-15</button>
+                                    <button onclick="loadRadioisotope(18, 9, 10, 'Flúor-18 (Oncología - PET)')" class="bg-white border border-slate-200 rounded-lg py-1 px-2 text-[10px] font-semibold text-slate-700 hover:bg-accent-light hover:text-accent transition shadow-sm">Flúor-18</button>
+                                    <button onclick="loadRadioisotope(22, 11, 11, 'Sodio-22 (Calibración PET)')" class="bg-white border border-slate-200 rounded-lg py-1 px-2 text-[10px] font-semibold text-slate-700 hover:bg-accent-light hover:text-accent transition shadow-sm">Sodio-22</button>
+                                    <button onclick="loadRadioisotope(24, 11, 11, 'Sodio-24 (Estudios de Electrolitos)')" class="bg-white border border-slate-200 rounded-lg py-1 px-2 text-[10px] font-semibold text-slate-700 hover:bg-accent-light hover:text-accent transition shadow-sm">Sodio-24</button>
+                                    <button onclick="loadRadioisotope(32, 15, 15, 'Fósforo-32 (Policitemia Vera)')" class="bg-white border border-slate-200 rounded-lg py-1 px-2 text-[10px] font-semibold text-slate-700 hover:bg-accent-light hover:text-accent transition shadow-sm">Fósforo-32</button>
+                                    <button onclick="loadRadioisotope(35, 16, 16, 'Azufre-35 (Trazador Metabólico)')" class="bg-white border border-slate-200 rounded-lg py-1 px-2 text-[10px] font-semibold text-slate-700 hover:bg-accent-light hover:text-accent transition shadow-sm">Azufre-35</button>
+                                    <button onclick="loadRadioisotope(59, 26, 26, 'Hierro-59 (Ferrocinética)')" class="bg-white border border-slate-200 rounded-lg py-1 px-2 text-[10px] font-semibold text-slate-700 hover:bg-accent-light hover:text-accent transition shadow-sm">Hierro-59</button>
+                                </div>
+                                <div id="radioisotope-desc-box" class="p-2.5 bg-white border border-slate-200 rounded-xl text-[10px] text-slate-500 leading-relaxed hidden">
+                                    <!-- Descripción del isótopo clínico activo -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Canvas y Modelo Bohr (Derecha) -->
+                        <div class="md:col-span-7 flex flex-col gap-3">
+                            <div class="relative w-full aspect-square max-w-[450px] mx-auto bg-slate-50 border border-slate-150 rounded-2xl overflow-hidden flex items-center justify-center shadow-inner">
+                                <canvas id="atomicCanvas" class="w-full h-full"></canvas>
+                                <!-- Simbología en esquina -->
+                                <div class="absolute bottom-2 left-2 bg-white/80 p-2 rounded-lg text-[9px] font-bold text-slate-500 border border-slate-100 flex flex-col gap-0.5 shadow-sm">
+                                    <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-650 block"></span> Protón (+)</div>
+                                    <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-400 block"></span> Neutrón (0)</div>
+                                    <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-accent block"></span> Electrón (-)</div>
+                                </div>
+                                <!-- Isótopo Notación LaTeX -->
+                                <div id="atomic-latex-notation" class="absolute top-2 right-2 bg-white/95 px-3 py-1.5 rounded-xl text-sm font-bold text-slate-800 border border-slate-100 shadow-md">
+                                    <!-- LaTeX notation -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modal de Detalles de Clasificación -->
+    <div id="details-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4 animate-in fade-in duration-150">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-gray-100 flex flex-col gap-4 relative animate-in fade-in zoom-in-95 duration-200">
+            <button onclick="closeDetailsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-650 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h3 id="details-title" class="text-sm font-bold text-primary flex items-center gap-2 border-b border-slate-100 pb-2">
+                <!-- Título -->
+            </h3>
+            <div id="details-body" class="space-y-3.5 text-xs text-slate-650 leading-relaxed max-h-[350px] overflow-y-auto pr-2 custom-scroll">
+                <!-- Definición y ejemplos -->
+            </div>
+            <div class="mt-1 flex justify-end">
+                <button onclick="closeDetailsModal()" class="px-4 py-2 bg-primary text-white text-xs font-semibold rounded-lg hover:opacity-90 transition">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-6">
+        <div class="max-w-6xl mx-auto px-4 py-3 text-center text-xs text-gray-500 font-semibold tracking-wide">
+            Desarrollado por vesalio - Todos los derechos reservados
+        </div>
+    </footer>
+
+    <!-- Lógica de Módulos y Simulación -->
+    <script>
+        // --- CONTROL DE NAVEGACIÓN ---
+        function switchModule(id) {
+            const modules = ['propiedades', 'clasificacion', 'leyes', 'estructura'];
+            modules.forEach(m => {
+                const el = document.getElementById(`module-${m}`);
+                const btn = document.getElementById(`btn-${m}`);
+                if (m === id) {
+                    el.classList.remove('hidden');
+                    btn.className = "bg-primary text-white flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-semibold transition shadow-sm";
+                } else {
+                    el.classList.add('hidden');
+                    btn.className = "text-gray-700 hover:bg-gray-100 flex-1 lg:flex-none text-left py-2.5 px-4 rounded-xl text-sm font-medium transition";
+                }
+            });
+
+            // Si es el módulo de estructura, redibujar y disparar animación
+            if (id === 'estructura') {
+                initAtomicCanvas();
+                if (!isAnimationRunning) {
+                    isAnimationRunning = true;
+                    animateAtomicOrbit();
+                }
+            } else {
+                isAnimationRunning = false;
+            }
+
+            // Si es el módulo de clasificación, disparar el visor microscópico
+            if (id === 'clasificacion') {
+                if (!isMicroAnimationRunning) {
+                    isMicroAnimationRunning = true;
+                    animateMicroscopicView();
+                }
+            } else {
+                isMicroAnimationRunning = false;
+            }
+        }
+
+
+
+        // --- MÓDULO 2: DIAGRAMA DE JERARQUÍA ---
+        const hierarchyData = {
+            materia: {
+                title: "🌳 Materia (Todo lo que nos rodea)",
+                def: "Todo aquello que posee masa y volumen, ocupando un lugar en el espacio. El cuerpo humano, el aire que respiramos y los fármacos son formas de materia.",
+                examples: [
+                    { name: "Cuerpo Humano", desc: "El organismo de un paciente, compuesto por tejidos, fluidos e histología celular estructurada." },
+                    { name: "Fármacos", desc: "Sustancias químicas administradas para inducir respuestas biológicas (ej. comprimidos de paracetamol o ampollas de lidocaína)." },
+                    { name: "Gases Respiratorios", desc: "El oxígeno y el dióxido de carbono que intervienen en la respiración y ventilación celular." },
+                    { name: "Fluidos Corporales", desc: "El plasma, la linfa, el líquido cefalorraquídeo y la saliva que transportan solutos vitales." }
+                ]
+            },
+            sustancias: {
+                title: "🧪 Sustancias Puras",
+                def: "Sistemas homogéneos con composición química constante y propiedades definidas, que no pueden ser separados por métodos físicos ordinarios en otros componentes.",
+                examples: [
+                    { name: "Agua destilada ($H_2O$)", desc: "Utilizada como solvente estéril para diluir medicamentos inyectables en terapia intravenosa." },
+                    { name: "Glucosa anhidra ($C_6H_{12}O_6$)", desc: "Glúcido puro empleado en la preparación de soluciones de nutrición parenteral en terapia intensiva." },
+                    { name: "Cloruro de Sodio puro ($NaCl$)", desc: "Sal mineral cristalizada pura utilizada para preparar soluciones reguladoras de electrolitos." },
+                    { name: "Oxígeno gaseoso puro ($O_2$)", desc: "Gas criogénico medicinal con pureza mayor al 99% para oxigenoterapia respiratoria." }
+                ]
+            },
+            elementos: {
+                title: "⚛️ Elementos (Sustancias Simples)",
+                def: "Sustancias puras formadas por átomos con el mismo número de protones ($Z$), imposibles de descomponer en sustancias más simples por métodos químicos ordinarios.",
+                examples: [
+                    { name: "Hierro ($Fe$)", desc: "Elemento constituyente central del grupo hemo de la hemoglobina para fijar y transportar el oxígeno." },
+                    { name: "Calcio ($Ca$)", desc: "Elemento necesario para la mineralización ósea, contracción del miocardio y la coagulación sanguínea." },
+                    { name: "Yodo ($I$)", desc: "Elemento indispensable captado por la glándula tiroides para la síntesis de hormonas tiroideas (T3 y T4)." },
+                    { name: "Oxígeno ($O$)", desc: "Elemento comburente vital captado en los pulmones para la fosforilación oxidativa mitocondrial." }
+                ]
+            },
+            compuestos: {
+                title: "🔬 Compuestos Químicos",
+                def: "Sustancias formadas por la unión química de dos o más elementos diferentes en proporciones fijas de masa y definidas por fórmulas químicas químicas específicas.",
+                examples: [
+                    { name: "Dióxido de Carbono ($CO_2$)", desc: "Compuesto gaseoso metabólico eliminado por espiración, clave en la regulación del equilibrio ácido-base plasmático." },
+                    { name: "Ácido Clorhídrico ($HCl$)", desc: "Compuesto secretado por las células parietales gástricas para la digestión y desnaturalización de proteínas." },
+                    { name: "Bicarbonato de Sodio ($NaHCO_3$)", desc: "Compuesto salino empleado como buffer intravenoso para neutralizar acidosis metabólicas graves." },
+                    { name: "Agua ($H_2O$)", desc: "Compuesto universal que representa el $60\\%$ de la masa del cuerpo humano, disolvente celular de la vida." }
+                ]
+            },
+            mezclas: {
+                title: "🩹 Mezclas",
+                def: "Unión física de dos o más sustancias puras en proporciones variables, donde cada componente retiene sus propiedades químicas individuales y son separables por métodos físicos ordinarios.",
+                examples: [
+                    { name: "Sangre Entera", desc: "Suspensión celular de eritrocitos, leucocitos y plaquetas dispersas en plasma sanguíneo líquido." },
+                    { name: "Suero Fisiológico", desc: "Mezcla de cloruro de sodio disuelto uniformemente en agua estéril al 0.9% p/v." },
+                    { name: "Aire Atmosférico", desc: "Mezcla de gases que contiene nitrógeno (78%), oxígeno (21%), argón (0.9%) y dióxido de carbono (0.04%)." },
+                    { name: "Lágrima Artificial", desc: "Solución de agua con sales y polímeros hidrófilos para lubricar y proteger la córnea del ojo." }
+                ]
+            },
+            homogeneas: {
+                title: "🥛 Mezclas Homogéneas (Disoluciones)",
+                def: "Mezclas con una sola fase física visible (aspecto uniforme) a escala macroscópica y microscópica, donde los componentes no se distinguen individualmente.",
+                examples: [
+                    { name: "Plasma Sanguíneo", desc: "Fracción líquida de la sangre libre de células, compuesta por agua, proteínas solubles y electrolitos." },
+                    { name: "Solución Glucosada al 5%", desc: "Disolución acuosa transparente utilizada para la hidratación y aporte calórico rápido al paciente." },
+                    { name: "Líquido Cefalorraquídeo", desc: "Disolución transparente de amortiguación que transporta nutrientes y metabólitos en el sistema nervioso central." },
+                    { name: "Gas Anestésico Inhalado", desc: "Mezcla homogénea gaseosa de sevoflurano u óxido nitroso con oxígeno para inducir anestesia." }
+                ]
+            },
+            heterogeneas: {
+                title: "🩸 Mezclas Heterogéneas",
+                def: "Mezclas no uniformes que presentan dos o más fases físicas distinguibles a simple vista o bajo microscopio, y cuyos componentes se encuentran en proporciones desiguales.",
+                examples: [
+                    { name: "Sangre Entera", desc: "Presenta glóbulos suspendidos en plasma que se asientan y sedimentan al cabo del tiempo o por centrifugación." },
+                    { name: "Orina con Sedimento", desc: "Muestra urinaria patológica que presenta cristales de oxalato, leucocitos o cilindros visibles al microscopio." },
+                    { name: "Leche Materna", desc: "Emulsión natural que a nivel micro contiene glóbulos de grasa en suspensión acuosa." },
+                    { name: "Esputo", desc: "Secreción bronquial viscosa heterogénea formada por moco, bacterias y detritos celulares." }
+                ]
+            }
+        };
+
+        // --- MÓDULO 2: VISOR MICROSCÓPICO DE PARTÍCULAS ---
+        const microCanvas = document.getElementById('microCanvas');
+        const microCtx = microCanvas.getContext('2d');
+        let isMicroAnimationRunning = false;
+        let microParticles = [];
+        let activeMicroNode = 'materia';
+        let microWaterAngle = 0;
+
+        const microSubstanceData = {
+            materia: {
+                name: "Materia (Vista General)",
+                desc: "Mezcla dispersa de múltiples compuestos y elementos en agitación constante."
+            },
+            sustancias: {
+                name: "Sustancias Puras",
+                desc: "Compuestos o elementos definidos. Moléculas idénticas coexisten ordenadamente."
+            },
+            elementos: {
+                name: "Elementos Químicos",
+                desc: "Átomos individuales u homonucleares idénticos de un solo elemento (ej: Oxígeno O₂)."
+            },
+            compuestos: {
+                name: "Compuestos Químicos",
+                desc: "Moléculas constituidas por átomos de distintos elementos (ej: Agua H₂O, un átomo de Oxígeno y dos de Hidrógeno)."
+            },
+            mezclas: {
+                name: "Mezclas (Vista Física)",
+                desc: "Unión de diferentes sustancias puras sin enlaces químicos que las unan."
+            },
+            homogeneas: {
+                name: "Mezclas Homogéneas (Disolución)",
+                desc: "Solución uniforme. Iones disueltos (como Na⁺ y Cl⁻) rodeados ordenadamente de moléculas de agua."
+            },
+            heterogeneas: {
+                name: "Mezclas Heterogéneas (Suspensión)",
+                desc: "Fases distintas. Agrupaciones densas de células y macromoléculas en suspensión (ej. eritrocito en plasma)."
+            }
+        };
+
+        function setMicroParticles(node) {
+            activeMicroNode = node;
+            microParticles = [];
+            
+            const w = microCanvas.width || 200;
+            const h = microCanvas.height || 200;
+
+            const subInfo = microSubstanceData[node] || { name: "Materia", desc: "" };
+            document.getElementById('micro-substance-name').innerText = subInfo.name;
+            document.getElementById('micro-substance-desc').innerText = subInfo.desc;
+
+            if (node === 'materia') {
+                for (let i = 0; i < 5; i++) {
+                    microParticles.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*1.2, vy: (Math.random()-0.5)*1.2, type: 'element', r: 4.5, color: '#436600' });
+                    microParticles.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*1.2, vy: (Math.random()-0.5)*1.2, type: 'compound_water', r: 5.5, angle: Math.random()*Math.PI*2 });
+                }
+            } else if (node === 'sustancias') {
+                for (let i = 0; i < 7; i++) {
+                    microParticles.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.9, vy: (Math.random()-0.5)*0.9, type: 'compound_water', r: 6, angle: Math.random()*Math.PI*2 });
+                }
+            } else if (node === 'elementos') {
+                for (let i = 0; i < 6; i++) {
+                    microParticles.push({
+                        x: Math.random()*(w-20)+10, y: Math.random()*(h-20)+10,
+                        vx: (Math.random()-0.5)*1, vy: (Math.random()-0.5)*1,
+                        type: 'diatomic', r: 5, color: '#436600'
+                    });
+                }
+            } else if (node === 'compuestos') {
+                for (let i = 0; i < 7; i++) {
+                    microParticles.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*1.1, vy: (Math.random()-0.5)*1.1, type: 'compound_water', r: 6, angle: Math.random()*Math.PI*2 });
+                }
+            } else if (node === 'mezclas') {
+                for (let i = 0; i < 3; i++) {
+                    microParticles.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*1.2, vy: (Math.random()-0.5)*1.2, type: 'diatomic', r: 4.5, color: '#3b82f6' });
+                    microParticles.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*1.2, vy: (Math.random()-0.5)*1.2, type: 'compound_water', r: 5.5, angle: Math.random()*Math.PI*2 });
+                    microParticles.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*1.2, vy: (Math.random()-0.5)*1.2, type: 'element', r: 4, color: '#eab308' });
+                }
+            } else if (node === 'homogeneas') {
+                for (let i = 0; i < 5; i++) {
+                    microParticles.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.8, vy: (Math.random()-0.5)*0.8, type: 'compound_water', r: 5, angle: Math.random()*Math.PI*2 });
+                }
+                for (let i = 0; i < 2; i++) {
+                    microParticles.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.8, vy: (Math.random()-0.5)*0.8, type: 'ion_na', r: 6, label: 'Na+' });
+                    microParticles.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.8, vy: (Math.random()-0.5)*0.8, type: 'ion_cl', r: 7.5, label: 'Cl-' });
+                }
+            } else if (node === 'heterogeneas') {
+                microParticles.push({ x: 60, y: 70, vx: 0.12, vy: -0.08, type: 'rbc', r: 22 });
+                microParticles.push({ x: 130, y: 130, vx: -0.1, vy: 0.14, type: 'rbc', r: 22 });
+                for (let i = 0; i < 5; i++) {
+                    microParticles.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.6, vy: (Math.random()-0.5)*0.6, type: 'element', r: 3, color: '#ffffff' });
+                }
+            }
+        }
+
+        function drawMicroscopicView() {
+            const w = microCanvas.width;
+            const h = microCanvas.height;
+            microCtx.clearRect(0, 0, w, h);
+
+            // Fondo oscuro clínico
+            microCtx.fillStyle = '#0f172a';
+            microCtx.fillRect(0, 0, w, h);
+
+            // Rejilla de fondo (retícula del visor)
+            microCtx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+            microCtx.lineWidth = 1;
+            microCtx.beginPath();
+            for (let i = 20; i < w; i += 20) {
+                microCtx.moveTo(i, 0); microCtx.lineTo(i, h);
+                microCtx.moveTo(0, i); microCtx.lineTo(w, i);
+            }
+            microCtx.stroke();
+
+            // Dibujar retículo central
+            microCtx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+            microCtx.beginPath();
+            microCtx.arc(w/2, h/2, w/2 - 4, 0, Math.PI*2);
+            microCtx.stroke();
+
+            // Actualizar y graficar partículas
+            microWaterAngle += 0.02;
+
+            for (let p of microParticles) {
+                // Mover
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Rebotar en bordes circulares virtuales (aproximado por rebote cuadrado)
+                if (p.x < 10 || p.x > w - 10) p.vx *= -1;
+                if (p.y < 10 || p.y > h - 10) p.vy *= -1;
+
+                // Dibujar según tipo
+                if (p.type === 'element') {
+                    microCtx.fillStyle = p.color;
+                    microCtx.beginPath();
+                    microCtx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                    microCtx.fill();
+                    microCtx.strokeStyle = '#ffffff';
+                    microCtx.lineWidth = 0.5;
+                    microCtx.stroke();
+                } else if (p.type === 'diatomic') {
+                    // Dos esferas del mismo color solapadas
+                    microCtx.fillStyle = p.color;
+                    
+                    microCtx.beginPath();
+                    microCtx.arc(p.x - 3, p.y, p.r, 0, Math.PI*2);
+                    microCtx.fill();
+                    microCtx.strokeStyle = '#ffffff';
+                    microCtx.lineWidth = 0.5;
+                    microCtx.stroke();
+
+                    microCtx.beginPath();
+                    microCtx.arc(p.x + 3, p.y, p.r, 0, Math.PI*2);
+                    microCtx.fill();
+                    microCtx.stroke();
+                } else if (p.type === 'compound_water') {
+                    // Átomo central (Oxígeno - rojo)
+                    microCtx.fillStyle = '#ef4444';
+                    microCtx.beginPath();
+                    microCtx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                    microCtx.fill();
+
+                    // Dos átomos laterales (Hidrógeno - blanco)
+                    microCtx.fillStyle = '#ffffff';
+                    const h1x = p.x + Math.cos(microWaterAngle + p.angle) * (p.r - 0.5);
+                    const h1y = p.y + Math.sin(microWaterAngle + p.angle) * (p.r - 0.5);
+                    microCtx.beginPath();
+                    microCtx.arc(h1x, h1y, p.r * 0.55, 0, Math.PI*2);
+                    microCtx.fill();
+
+                    const h2x = p.x + Math.cos(microWaterAngle + p.angle + 1.9) * (p.r - 0.5);
+                    const h2y = p.y + Math.sin(microWaterAngle + p.angle + 1.9) * (p.r - 0.5);
+                    microCtx.beginPath();
+                    microCtx.arc(h2x, h2y, p.r * 0.55, 0, Math.PI*2);
+                    microCtx.fill();
+                } else if (p.type === 'ion_na') {
+                    // Ion Na+ (Azul)
+                    microCtx.fillStyle = '#3b82f6';
+                    microCtx.beginPath();
+                    microCtx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                    microCtx.fill();
+                    microCtx.strokeStyle = '#ffffff';
+                    microCtx.lineWidth = 0.5;
+                    microCtx.stroke();
+
+                    microCtx.fillStyle = '#ffffff';
+                    microCtx.font = 'bold 7px monospace';
+                    microCtx.textAlign = 'center';
+                    microCtx.textBaseline = 'middle';
+                    microCtx.fillText('Na⁺', p.x, p.y);
+                } else if (p.type === 'ion_cl') {
+                    // Ion Cl- (Amarillo)
+                    microCtx.fillStyle = '#eab308';
+                    microCtx.beginPath();
+                    microCtx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                    microCtx.fill();
+                    microCtx.strokeStyle = '#ffffff';
+                    microCtx.lineWidth = 0.5;
+                    microCtx.stroke();
+
+                    microCtx.fillStyle = '#000000';
+                    microCtx.font = 'bold 7px monospace';
+                    microCtx.textAlign = 'center';
+                    microCtx.textBaseline = 'middle';
+                    microCtx.fillText('Cl⁻', p.x, p.y);
+                } else if (p.type === 'rbc') {
+                    // Glóbulo Rojo (Disco bicóncavo rojo)
+                    microCtx.fillStyle = '#dc2626';
+                    microCtx.beginPath();
+                    microCtx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                    microCtx.fill();
+                    
+                    // Zona cóncava interior más oscura
+                    microCtx.fillStyle = '#991b1b';
+                    microCtx.beginPath();
+                    microCtx.arc(p.x, p.y, p.r * 0.5, 0, Math.PI*2);
+                    microCtx.fill();
+                }
+            }
+        }
+
+        function animateMicroscopicView() {
+            if (!isMicroAnimationRunning) return;
+            drawMicroscopicView();
+            requestAnimationFrame(animateMicroscopicView);
+        }
+
+        function selectHierarchyNode(node, openModal = true) {
+            const nodes = ['materia', 'sustancias', 'elementos', 'compuestos', 'mezclas', 'homogeneas', 'heterogeneas'];
+            nodes.forEach(n => {
+                const btn = document.getElementById(`node-${n}`);
+                if (n === node) {
+                    btn.classList.add('node-active');
+                } else {
+                    btn.classList.remove('node-active');
+                }
+            });
+
+            // Sincronizar el selector desplegable
+            const selectEl = document.getElementById('microscope-select');
+            if (selectEl) {
+                selectEl.value = node;
+            }
+
+            // Actualizar partículas microscópicas de inmediato
+            setMicroParticles(node);
+
+            if (!openModal) return;
+
+            const data = hierarchyData[node];
+            document.getElementById('details-title').innerText = data.title;
+            
+            let html = `<p class="mb-3"><strong>Definición:</strong> ${data.def}</p>`;
+            html += `<span class="text-[10px] font-bold text-slate-400 block uppercase mb-2 tracking-wide">4 Ejemplos de Relevancia Médica:</span>`;
+            html += `<ol class="list-decimal list-inside space-y-2.5">`;
+            data.examples.forEach(ex => {
+                html += `<li><strong>${ex.name}:</strong> ${ex.desc}</li>`;
+            });
+            html += `</ol>`;
+
+            document.getElementById('details-body').innerHTML = html;
+            document.getElementById('details-modal').classList.remove('hidden');
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function closeDetailsModal() {
+            document.getElementById('details-modal').classList.add('hidden');
+        }
+
+        // Inicializar Jerarquía sin abrir modal al cargar la página
+        selectHierarchyNode('materia', false);
+
+        function initMicroCanvas() {
+            microCanvas.width = 200;
+            microCanvas.height = 200;
+            setMicroParticles(activeMicroNode);
+        }
+
+        // --- MÓDULO 3: CALCULADORA DE ENERGÍA ---
+        function runEnergyCalculator() {
+            const m = parseFloat(document.getElementById('calc-m').value) || 0;
+            const v = parseFloat(document.getElementById('calc-v').value) || 0;
+            const h = parseFloat(document.getElementById('calc-h').value) || 0;
+            const g = 9.8;
+
+            const ec = 0.5 * m * v * v;
+            const ep = m * g * h;
+
+
+            document.getElementById('calc-ec-res').innerText = `${ec.toFixed(2)} J`;
+            document.getElementById('calc-ep-res').innerText = `${ep.toFixed(2)} J`;
+        }
+
+        // --- MÓDULO 4: SIMULADOR ATÓMICO DE BOHR ---
+        const atomicCanvas = document.getElementById('atomicCanvas');
+        const atomicCtx = atomicCanvas.getContext('2d');
+
+        let protons = 1;
+        let neutrons = 0;
+        let electrons = 1;
+
+        let orbitAngle = 0;
+        let isAnimationRunning = false;
+
+        const elementsDB = {
+            1: { name: "Hidrógeno", symbol: "H", stable: [1, 2] },
+            2: { name: "Helio", symbol: "He", stable: [3, 4] },
+            3: { name: "Litio", symbol: "Li", stable: [6, 7] },
+            4: { name: "Berilio", symbol: "Be", stable: [9] },
+            5: { name: "Boro", symbol: "B", stable: [10, 11] },
+            6: { name: "Carbono", symbol: "C", stable: [12, 13] },
+            7: { name: "Nitrógeno", symbol: "N", stable: [14, 15] },
+            8: { name: "Oxígeno", symbol: "O", stable: [16, 17, 18] },
+            9: { name: "Flúor", symbol: "F", stable: [19] },
+            10: { name: "Neón", symbol: "Ne", stable: [20, 21, 22] },
+            11: { name: "Sodio", symbol: "Na", stable: [23] },
+            12: { name: "Magnesio", symbol: "Mg", stable: [24, 25, 26] },
+            13: { name: "Aluminio", symbol: "Al", stable: [27] },
+            14: { name: "Silicio", symbol: "Si", stable: [28, 29, 30] },
+            15: { name: "Fósforo", symbol: "P", stable: [31] },
+            16: { name: "Azufre", symbol: "S", stable: [32, 33, 34, 36] },
+            17: { name: "Cloro", symbol: "Cl", stable: [35, 37] },
+            18: { name: "Argón", symbol: "Ar", stable: [36, 38, 40] },
+            19: { name: "Potasio", symbol: "K", stable: [39, 41] },
+            20: { name: "Calcio", symbol: "Ca", stable: [40, 42, 43, 44, 46, 48] },
+            21: { name: "Escandio", symbol: "Sc", stable: [45] },
+            22: { name: "Titanio", symbol: "Ti", stable: [46, 47, 48, 49, 50] },
+            23: { name: "Vanadio", symbol: "V", stable: [51] },
+            24: { name: "Cromo", symbol: "Cr", stable: [50, 52, 53, 54] },
+            25: { name: "Manganeso", symbol: "Mn", stable: [55] },
+            26: { name: "Hierro", symbol: "Fe", stable: [54, 56, 57, 58] },
+            27: { name: "Cobalto", symbol: "Co", stable: [59] },
+            28: { name: "Níquel", symbol: "Ni", stable: [58, 60, 61, 62, 64] },
+            29: { name: "Cobre", symbol: "Cu", stable: [63, 65] },
+            30: { name: "Zinc", symbol: "Zn", stable: [64, 66, 67, 68, 70] }
+        };
+
+        // Generar coordenadas fijas agrupadas para protones/neutrones en el núcleo (soporta hasta 70 partículas)
+        let nucleusCluster = [];
+
+        function updateNucleusCluster() {
+            nucleusCluster = [];
+            const spheres = [];
+            for (let i = 0; i < protons; i++) spheres.push({ type: 'proton' });
+            for (let i = 0; i < neutrons; i++) spheres.push({ type: 'neutron' });
+
+            // Mezclar nucleones con semilla pseudoaleatoria reproducible para estabilidad visual
+            let seed = 42;
+            function random() {
+                let x = Math.sin(seed++) * 10000;
+                return x - Math.floor(x);
+            }
+            spheres.sort((a,b) => (a.type === 'proton' ? 1 : -1) * (random() - 0.5));
+
+            const center = { x: 170, y: 170 };
+            let count = 0;
+
+            // Capa 0 (Centro)
+            if (spheres.length > 0) {
+                nucleusCluster.push({ x: center.x, y: center.y, type: spheres[0].type });
+                count++;
+            }
+            // Capa 1 (Radio 5.5px) - max 6
+            let c1 = Math.min(spheres.length - count, 6);
+            for (let i = 0; i < c1; i++) {
+                const angle = (i / c1) * Math.PI * 2;
+                nucleusCluster.push({ x: center.x + Math.cos(angle) * 5.5, y: center.y + Math.sin(angle) * 5.5, type: spheres[count].type });
+                count++;
+            }
+            // Capa 2 (Radio 11px) - max 12
+            let c2 = Math.min(spheres.length - count, 12);
+            for (let i = 0; i < c2; i++) {
+                const angle = (i / c2) * Math.PI * 2 + 0.3;
+                nucleusCluster.push({ x: center.x + Math.cos(angle) * 11, y: center.y + Math.sin(angle) * 11, type: spheres[count].type });
+                count++;
+            }
+            // Capa 3 (Radio 16.5px) - max 18
+            let c3 = Math.min(spheres.length - count, 18);
+            for (let i = 0; i < c3; i++) {
+                const angle = (i / c3) * Math.PI * 2 + 0.6;
+                nucleusCluster.push({ x: center.x + Math.cos(angle) * 16.5, y: center.y + Math.sin(angle) * 16.5, type: spheres[count].type });
+                count++;
+            }
+            // Capa 4 (Radio 22px) - max 24
+            let c4 = Math.min(spheres.length - count, 24);
+            for (let i = 0; i < c4; i++) {
+                const angle = (i / c4) * Math.PI * 2 + 0.9;
+                nucleusCluster.push({ x: center.x + Math.cos(angle) * 22, y: center.y + Math.sin(angle) * 22, type: spheres[count].type });
+                count++;
+            }
+            // Capa 5 (Radio 27.5px) - resto
+            let c5 = spheres.length - count;
+            for (let i = 0; i < c5; i++) {
+                const angle = (i / c5) * Math.PI * 2 + 1.2;
+                nucleusCluster.push({ x: center.x + Math.cos(angle) * 27.5, y: center.y + Math.sin(angle) * 27.5, type: spheres[count].type });
+                count++;
+            }
+        }
+
+        function onAtomicSliderInput() {
+            protons = parseInt(document.getElementById('atomic-input-p').value) || 1;
+            neutrons = parseInt(document.getElementById('atomic-input-n').value) || 0;
+            electrons = parseInt(document.getElementById('atomic-input-e').value) || 1;
+
+            document.getElementById('atomic-val-p').innerText = protons;
+            document.getElementById('atomic-val-n').innerText = neutrons;
+            document.getElementById('atomic-val-e').innerText = electrons;
+
+            updateNucleusCluster();
+            updateAtomicIdentity();
+
+            // Renderizar de inmediato para actualización fluida en tiempo real
+            drawAtomicCanvas();
+        }
+
+        function updateAtomicIdentity() {
+            const data = elementsDB[protons] || { name: "Desconocido", symbol: "?", stable: [] };
+            const massA = protons + neutrons;
+            const charge = protons - electrons;
+
+            // Nombre
+            document.getElementById('atomic-element-name').innerText = `${data.name} (${data.symbol})`;
+
+            // Carga
+            const chargeEl = document.getElementById('atomic-charge-status');
+            if (charge === 0) {
+                chargeEl.innerText = "Neutro";
+                chargeEl.className = "bg-primary text-white font-mono px-2 py-0.5 rounded text-[10px] font-bold";
+            } else if (charge > 0) {
+                chargeEl.innerText = `Catión (+${charge})`;
+                chargeEl.className = "bg-amber-600 text-white font-mono px-2 py-0.5 rounded text-[10px] font-bold";
+            } else {
+                chargeEl.innerText = `Anión (${charge})`;
+                chargeEl.className = "bg-accent text-white font-mono px-2 py-0.5 rounded text-[10px] font-bold";
+            }
+
+            // Estabilidad
+            const isStable = data.stable.includes(massA);
+            const stabilityEl = document.getElementById('atomic-stability-status');
+            if (isStable) {
+                stabilityEl.innerText = "Estable";
+                stabilityEl.className = "bg-accent text-white px-2 py-0.5 rounded text-[10px] font-bold";
+            } else {
+                stabilityEl.innerText = "Inestable (Radiactivo)";
+                stabilityEl.className = "bg-rose-600 text-white px-2 py-0.5 rounded text-[10px] font-bold animate-pulse";
+            }
+
+            // Notación Isotópica LaTeX
+            const chargeSign = charge > 0 ? `^{+${charge}}` : charge < 0 ? `^{-${Math.abs(charge)}}` : "";
+            const latexText = `$$\\left(\\vphantom{\\text{X}}\\right.^{${massA}}_{\\ ${protons}}\\text{${data.symbol}}${chargeSign}\\left.\\vphantom{\\text{X}}\\right)$$`;
+            document.getElementById('atomic-latex-notation').innerHTML = latexText;
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function drawAtomicCanvas() {
+            const w = atomicCanvas.width;
+            const h = atomicCanvas.height;
+            atomicCtx.clearRect(0, 0, w, h);
+
+            const center = { x: w/2, y: h/2 };
+
+            // 1. Determinar Órbitas Concéntricas (n=1 a n=4) según electrones
+            atomicCtx.strokeStyle = '#e2e8f0';
+            atomicCtx.lineWidth = 1.2;
+            atomicCtx.fillStyle = '#94a3b8';
+            atomicCtx.font = '8px Outfit';
+
+            // Órbita 1 (n=1) - radio 50
+            atomicCtx.beginPath();
+            atomicCtx.arc(center.x, center.y, 50, 0, Math.PI * 2);
+            atomicCtx.stroke();
+            atomicCtx.fillText("n = 1", center.x + 36, center.y - 36);
+
+            // Órbita 2 (n=2) - radio 85
+            if (electrons > 2) {
+                atomicCtx.beginPath();
+                atomicCtx.arc(center.x, center.y, 85, 0, Math.PI * 2);
+                atomicCtx.stroke();
+                atomicCtx.fillText("n = 2", center.x + 61, center.y - 61);
+            }
+
+            // Órbita 3 (n=3) - radio 120
+            if (electrons > 10) {
+                atomicCtx.beginPath();
+                atomicCtx.arc(center.x, center.y, 120, 0, Math.PI * 2);
+                atomicCtx.stroke();
+                atomicCtx.fillText("n = 3", center.x + 86, center.y - 86);
+            }
+
+            // Órbita 4 (n=4) - radio 155
+            if (electrons > 28) {
+                atomicCtx.beginPath();
+                atomicCtx.arc(center.x, center.y, 155, 0, Math.PI * 2);
+                atomicCtx.stroke();
+                atomicCtx.fillText("n = 4", center.x + 111, center.y - 111);
+            }
+
+            // 2. Dibujar Núcleo Clustered Compactado
+            for (let sph of nucleusCluster) {
+                // Protón rojo, Neutrón gris oscuro
+                atomicCtx.fillStyle = sph.type === 'proton' ? '#ef4444' : '#64748b';
+                atomicCtx.beginPath();
+                const cx = center.x + (sph.x - 170);
+                const cy = center.y + (sph.y - 170);
+                atomicCtx.arc(cx, cy, 3.8, 0, Math.PI * 2); // Un poco más pequeñas por el volumen total
+                atomicCtx.fill();
+                // Borde 3D sutil
+                atomicCtx.strokeStyle = '#ffffff';
+                atomicCtx.lineWidth = 0.4;
+                atomicCtx.stroke();
+            }
+
+            // 3. Dibujar Electrones Distribuidos (Bohr cuántico)
+            // n=1 (max 2), n=2 (max 8), n=3 (max 18), n=4 (resto hasta 30)
+            const shell1Electrons = Math.min(electrons, 2);
+            const shell2Electrons = Math.min(Math.max(0, electrons - 2), 8);
+            const shell3Electrons = Math.min(Math.max(0, electrons - 10), 18);
+            const shell4Electrons = Math.max(0, electrons - 28);
+
+            atomicCtx.fillStyle = '#436600'; // Verde oliva UCCuyo
+
+            // Dibujar Shell 1
+            for (let i = 0; i < shell1Electrons; i++) {
+                const angle = orbitAngle + (i / shell1Electrons) * Math.PI * 2;
+                const ex = center.x + Math.cos(angle) * 50;
+                const ey = center.y + Math.sin(angle) * 50;
+                drawElectronDot(ex, ey);
+            }
+
+            // Dibujar Shell 2
+            for (let i = 0; i < shell2Electrons; i++) {
+                const angle = -orbitAngle + (i / shell2Electrons) * Math.PI * 2;
+                const ex = center.x + Math.cos(angle) * 85;
+                const ey = center.y + Math.sin(angle) * 85;
+                drawElectronDot(ex, ey);
+            }
+
+            // Dibujar Shell 3
+            for (let i = 0; i < shell3Electrons; i++) {
+                const angle = orbitAngle * 0.8 + (i / shell3Electrons) * Math.PI * 2;
+                const ex = center.x + Math.cos(angle) * 120;
+                const ey = center.y + Math.sin(angle) * 120;
+                drawElectronDot(ex, ey);
+            }
+
+            // Dibujar Shell 4
+            for (let i = 0; i < shell4Electrons; i++) {
+                const angle = -orbitAngle * 0.8 + (i / shell4Electrons) * Math.PI * 2;
+                const ex = center.x + Math.cos(angle) * 155;
+                const ey = center.y + Math.sin(angle) * 155;
+                drawElectronDot(ex, ey);
+            }
+        }
+
+        function drawElectronDot(x, y) {
+            atomicCtx.fillStyle = '#436600';
+            atomicCtx.beginPath();
+            atomicCtx.arc(x, y, 4, 0, Math.PI * 2);
+            atomicCtx.fill();
+            atomicCtx.strokeStyle = '#ffffff';
+            atomicCtx.lineWidth = 0.8;
+            atomicCtx.stroke();
+        }
+
+
+        function animateAtomicOrbit() {
+            if (!isAnimationRunning) return;
+            orbitAngle += 0.015; // Velocidad angular
+            drawAtomicCanvas();
+            requestAnimationFrame(animateAtomicOrbit);
+        }
+
+        function initAtomicCanvas() {
+            const rect = atomicCanvas.parentElement.getBoundingClientRect();
+            atomicCanvas.width = rect.width;
+            atomicCanvas.height = rect.width; // Cuadrático
+            updateNucleusCluster();
+            drawAtomicCanvas();
+        }
+
+        // --- CARGA DE RADIOISÓTOPOS CLÍNICOS ---
+        const radioisotopeInfo = {
+            'Carbono-11 (PET cerebral)': "El <strong>Carbono-11</strong> (<sup>11</sup>C) es un emisor de positrones con una vida media de 20 minutos. Se incorpora a ligandos moleculares para mapear receptores de neurotransmisores en tomografía por emisión de positrones (PET).",
+            'Carbono-14 (Test del Aliento)': "El <strong>Carbono-14</strong> (<sup>14</sup>C) es inestable y emite radiación beta. Se utiliza clínicamente en el test del aliento con urea-<sup>14</sup>C para detectar de manera no invasiva la presencia de la bacteria <em>Helicobacter pylori</em> en el estómago.",
+            'Nitrógeno-13 (Perfusión Miocárdica)': "El <strong>Nitrógeno-13</strong> (<sup>13</sup>N) es un radioisótopo emisor de positrones con una vida media ultra corta de 10 minutos. Se utiliza como amoníaco-<sup>13</sup>N para evaluar el flujo sanguíneo del miocardio (corazón) en reposo y bajo estrés clínico.",
+            'Oxígeno-15 (Flujo Sanguíneo)': "El <strong>Oxígeno-15</strong> (<sup>15</sup>O) es un radioisótopo emisor de positrones empleado en forma de agua-<sup>15</sup>O para cuantificar de manera exacta el flujo sanguíneo cerebral regional y evaluar la tasa metabólica tisular.",
+            'Flúor-18 (Oncología - PET)': "El <strong>Flúor-18</strong> (<sup>18</sup>F) se acopla a la glucosa para formar Fluorodesoxiglucosa (<sup>18</sup>F-FDG). Es el radiofármaco más empleado en oncología médica para localizar metástasis tumorales con alta avidez metabólica.",
+            'Sodio-22 (Calibración PET)': "El <strong>Sodio-22</strong> (<sup>22</sup>Na) posee una vida media de 2.6 años. Emite positrones y radiación gamma, utilizándose ampliamente como fuente estándar para calibrar y verificar la precisión de los escáneres PET de uso clínico.",
+            'Sodio-24 (Estudios de Electrolitos)': "El <strong>Sodio-24</strong> (<sup>24</sup>Na) es un emisor beta y gamma con vida media de 15 horas. Se inyecta en forma salina para realizar estudios sobre la dinámica, volumen de distribución y balance hidroelectrolítico de sodio en el torrente sanguíneo del paciente.",
+            'Fósforo-32 (Policitemia Vera)': "El <strong>Fósforo-32</strong> (<sup>32</sup>P) emite partículas beta puras. Históricamente se utiliza para tratar la policitemia vera (sobreproducción patológica de glóbulos rojos) al inhibir selectivamente la actividad proliferativa de la médula ósea.",
+            'Azufre-35 (Trazador Metabólico)': "El <strong>Azufre-35</strong> (<sup>35</sup>S) es un emisor beta de baja energía, muy utilizado en investigación biomédica para marcar aminoácidos (como metionina y cisteína) e investigar la síntesis proteica celular en cultivos de tejidos.",
+            'Hierro-59 (Ferrocinética)': "El <strong>Hierro-59</strong> (<sup>59</sup>Fe) es un emisor beta y gamma empleado clínicamente en estudios de ferrocinética para medir la tasa de absorción de hierro, el aclaramiento plasmático y evaluar la producción y recambio de eritrocitos en anemias complejas."
+        };
+
+        function loadRadioisotope(massA, protonsZ, electronsE, key) {
+            const neutronsN = massA - protonsZ;
+            
+            document.getElementById('atomic-input-p').value = protonsZ;
+            document.getElementById('atomic-input-n').value = neutronsN;
+            document.getElementById('atomic-input-e').value = electronsE;
+
+            // Actualizar la simulación
+            onAtomicSliderInput();
+
+            // Mostrar caja de descripción
+            const descBox = document.getElementById('radioisotope-desc-box');
+            if (descBox) {
+                descBox.innerHTML = radioisotopeInfo[key] || "";
+                descBox.classList.remove('hidden');
+            }
+        }
+
+        // --- TUTORIAL MODAL HELPER ---
+        function openTutorial() {
+            document.getElementById('tutorial-modal').classList.remove('hidden');
+        }
+        function closeTutorial() {
+            document.getElementById('tutorial-modal').classList.add('hidden');
+        }
+
+        // --- ARRANQUE ---
+        window.addEventListener('load', () => {
+            initAtomicCanvas();
+            initMicroCanvas();
+            onAtomicSliderInput();
+            runEnergyCalculator();
+        });
+
+        window.addEventListener('resize', () => {
+            initAtomicCanvas();
+            initMicroCanvas();
+        });
+    </script>
+</body>
+</html>
